@@ -1,5 +1,3 @@
-1:30 h
-
 # Cor e Temperatura
 
 Explorar a relação entre a temperatura de cor e a cor de uma superfície.

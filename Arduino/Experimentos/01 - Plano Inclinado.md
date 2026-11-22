@@ -1,5 +1,3 @@
-1:30 h
-
 # O Plano Inclinado
 
 Investigar a relação entre a altura da rampa e a aceleração resultante devida à gravidade.
