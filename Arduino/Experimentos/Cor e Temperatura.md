@@ -104,7 +104,7 @@ Para registrar, apresentar e analisar os dados de cada experimento:
 
 Observe que a temperatura de cor é expressa na unidade de temperatura absoluta, o kelvin. A temperatura em graus Celsius pode ser obtida subtraindo-se 273 da temperatura absoluta. Por exemplo, 4000 K = 4000 – 273 = 3727 °C.
 
-| **Cor da luz refletida** | **Temp. de cor / K**  Tentativa 1 | **Temp. de cor / K**  Tentativa 2 | **Temp. de cor / K**  Tentativa 3 | **Temp. de cor / K**  Tentativa 4 | **Temp. de cor / K**   Tentativa 5 |
+| **Cor da luz refletida** | **Temp. de cor** $[K]$  Tentativa 1 | **Temp. de cor** $[K]$  Tentativa 2 | **Temp. de cor** $[K]$ Tentativa 3 | **Temp. de cor** $[K]$  Tentativa 4 | **Temp. de cor** $[K]$ Tentativa 5 |
 | --- | --- | --- | --- | --- | --- |
 | Vermelho |  |  |  |  |  |
 | Laranja |  |  |  |  |  |
@@ -119,11 +119,9 @@ Para cada conjunto de tentativas, calcule a
 * Temperatura de cor média
 * Temperatura de cor máxima
 * Temperatura de cor mínima
-* Incerteza na temperatura de cor =
+* Incerteza na temperatura de cor = $\frac{\max\text{valor}-\min\text{valor}}{2}$
 
-$\frac{\max\,\text{valor}\,-\,\min\,\text{valor}}{2}$
-
-**Temperatura de cor / K**
+**Temperatura de cor**[K]
 
 | **Cor da luz refletida** | Média | Máx. | Mín. | Incerteza |
 | --- | --- | --- | --- | --- |
@@ -151,7 +149,7 @@ Calcule o comprimento de onda médio para cada uma das cores.
 
 Insira os dados de comprimento de onda médio e de temperatura de cor na tabela abaixo.
 
-| Cor | **Comprimento de onda médio / nm** | **Temperatura de cor média / K** |
+| Cor | **Comprimento de onda médio** $[nm]$ | **Temperatura de cor média** [K] |
 | --- | --- | --- |
 | Vermelho |  |  |
 | Laranja |  |  |
@@ -169,9 +167,9 @@ Quando uma substância é aquecida, ela emite ondas eletromagnéticas. Quando su
 
 A lei do deslocamento de Wien para a radiação de corpo negro afirma que o comprimento de onda de pico emitido é inversamente proporcional à temperatura absoluta. Em outras palavras, quanto mais quente o objeto, menores os comprimentos de onda emitidos e maior a sua temperatura de cor.
 
-A lei do deslocamento de Wien relaciona o comprimento de onda de pico (𝝀<sub>pico</sub>) da radiação de corpo negro emitida com a temperatura superficial em kelvin (*T*) por meio de
+A lei do deslocamento de Wien relaciona o comprimento de onda de pico ($\lambda_{\text{pico}}$) da radiação de corpo negro emitida com a temperatura superficial em kelvin (*T*) por meio de
 
-$\lambda_{\text{pico}}\,=\,\frac{2{,}9\,\times\,10^{-3}}{T}.$
+$\lambda_{\text{pico}} = \frac{2{,}9\times 10^{-3}}{T}.$
 
 Embora a superfície refletora não se comporte como um corpo negro perfeito, a lei do deslocamento de Wien pode ser usada para modelar a relação entre o comprimento de onda de pico (o comprimento de onda ou a cor em que a maior parte da radiação é emitida) e a temperatura superficial ou temperatura de cor.
 
