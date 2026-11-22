@@ -4,7 +4,6 @@ Estes projetos utilizam apenas os recursos documentados do ELEGOO Super Starter 
 
 A classificação enfatiza a **dificuldade prática de eletrônica** — montagem, distribuição de alimentação, conflitos entre pinos, calibração e configuração mecânica — em vez da dificuldade em Python. Pressupõe-se uma instalação funcional do MicroPython e bons conhecimentos de programação em Python.
 
-Para detalhes sobre os recursos de hardware e atribuições de pinos dos tutoriais, consulte [ESP32_Starter_Kit_Capabilities.md](ESP32_Starter_Kit_Capabilities.md).
 
 ## Trilha A: Projetos para quem tem conhecimentos de física teórica
 

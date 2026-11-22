@@ -1,91 +1,91 @@
-# Introduction
-Are you ready to explore the world of **Physics** with the Arduino Science Kit? Let’s start by getting to know the sensors and tools that you will use to measure data for the many new and exciting experiments.
+# Introdução
+Você está pronto para explorar o mundo da **Física** com o Arduino Science Kit? Vamos começar conhecendo os sensores e as ferramentas que você usará para medir dados em muitos experimentos novos e empolgantes.
 
-Learn to think like a scientist and experience the scientific method by exploring forces and motion, waves and oscillations, energy, and the properties of matter. You will learn to collect raw data with the Arduino Science Journal app, analyze and interpret data patterns and produce evidence based conclusions through the guided lessons and by creating your own personalized open-ended investigations.
+Aprenda a pensar como um cientista e vivencie o método científico explorando forças e movimento, ondas e oscilações, energia e propriedades da matéria. Você aprenderá a coletar dados brutos com o aplicativo Arduino Science Journal, a analisar e interpretar padrões nos dados e a produzir conclusões baseadas em evidências por meio de aulas guiadas e da criação de suas próprias investigações personalizadas e abertas.
 
-## Learning Objectives
-On completion of this Getting Started lesson, you will be able to
+## Objetivos de Aprendizagem
+Ao concluir esta lição de Primeiros Passos, você será capaz de
 
-- Identify sensors and devices on the Science Carrier,
-- Set up the Science Carrier and standoffs,
-- Connect a mobile device with the Science Journal app to the Science Kit and collect data from sensors.
+- Identificar os sensores e dispositivos do Science Carrier,
+- Montar o Science Carrier e os espaçadores (standoffs),
+- Conectar um dispositivo móvel com o aplicativo Science Journal ao Science Kit e coletar dados dos sensores.
 
-## Course Goal
-Thank you for helping inspire the next generation of STE(A)M learners. With this kit, your students can explore physics through hands-on experiments and real-world investigations.
+## Objetivo do Curso
+Obrigado por ajudar a inspirar a próxima geração de estudantes de STE(A)M. Com este kit, seus alunos podem explorar a física por meio de experimentos práticos e investigações do mundo real.
 
-Begin with the **Getting Started** lesson to set up the Science Journal app and the Science Carrier. This introduction will walk you through the kit’s components, materials, and how to record data.
+Comece pela lição **Primeiros Passos** (Getting Started) para configurar o aplicativo Science Journal e o Science Carrier. Esta introdução apresentará os componentes do kit, os materiais e como registrar dados.
 
-The Science Kit is ready to use straight out of the box: no coding or Arduino experience needed. It’s designed to enhance your physics lab by letting students observe scientific phenomena and collect data with the multi-sensor Arduino carrier system.
+O Science Kit está pronto para uso assim que sai da caixa: não é necessária programação nem experiência com Arduino. Ele foi projetado para enriquecer o seu laboratório de física, permitindo que os alunos observem fenômenos científicos e coletem dados com o sistema multissensor Arduino carrier.
 
-# Material List
+# Lista de Materiais
 
-**Arduino Science Kit** comes in various revisions and variants ([AKX00045], [AKX00080]). The kit includes:
+O **Arduino Science Kit** vem em diversas revisões e variantes ([AKX00045], [AKX00080]). O kit inclui:
 
 * Arduino Science Carrier
-* [Arduino® Nano RP2040 Connect](https://docs.arduino.cc/hardware/nano-rp2040-connect) AKX00045 or [Arduino® Nano ESP32](https://docs.arduino.cc/hardware/nano-esp32/) AKX00080
+* [Arduino® Nano RP2040 Connect](https://docs.arduino.cc/hardware/nano-rp2040-connect) AKX00045 ou [Arduino® Nano ESP32](https://docs.arduino.cc/hardware/nano-esp32/) AKX00080
 
 ![](https://courses.arduino.cc/cdn-cgi/image/width=1920,quality=75,format=auto/explore-physics/_assets/projects/00/scikitr3-carrier-differ-rev.png)
 
-**Cables:**
+**Cabos:**
 
-* Grove cable 4pin housing with lock x 2 L=200 mm
-* USB-C© Cable
-* 50 cm double-ended cable - yellow - Crocodile Clips one end, banana plug the other
-* 50 cm double-ended cable - blue - Crocodile Clips one end, banana plug the other
-* 20 cm double-ended cable - black - Crocodile Clips one end, banana plug the other
-* 20 cm double-ended cable - red - Crocodile Clips one end, banana plug the other
-* Cable for battery holder with JST connector
+* Cabo Grove de 4 pinos com trava, 2 unidades, C = 200 mm
+* Cabo USB-C©
+* Cabo de extremidades distintas de 50 cm – amarelo – garras jacaré em uma ponta, plugue banana na outra
+* Cabo de extremidades distintas de 50 cm – azul – garras jacaré em uma ponta, plugue banana na outra
+* Cabo de extremidades distintas de 20 cm – preto – garras jacaré em uma ponta, plugue banana na outra
+* Cabo de extremidades distintas de 20 cm – vermelho – garras jacaré em uma ponta, plugue banana na outra
+* Cabo para o suporte de pilhas com conector JST
 
-**Other components:**
+**Outros componentes:**
 
-- Rubber bands flat - 8 mm x diameter
-- VELCRO® strips
-- Battery holder for 4 x 1.5 V AA Batteries
-- Silicon Stands
-- Speakers (x2)
+- Elásticos planos – 8 mm x diâmetro
+- Tiras de VELCRO®
+- Suporte para 4 pilhas AA de 1,5 V
+- Suportes de silicone
+- Alto-falantes (x2)
 
 ![](https://courses.arduino.cc/cdn-cgi/image/width=1920,quality=75,format=auto/explore-physics/_assets/projects/00/prj-00-components.svg)
 
-**Science Kit [AKX00045] includes External Sensors:**
+**O Science Kit [AKX00045] inclui sensores externos:**
 
-- External Temperature Probe sensor - typically used to measure the temperature of liquids and solids
-- Ultrasonic Distance sensor - to read distance to a target and ping-echo duration
+- Sensor externo de sonda de temperatura – normalmente usado para medir a temperatura de líquidos e sólidos
+- Sensor ultrassônico de distância – para medir a distância até um alvo e a duração do ping-eco
 
 ![](https://courses.arduino.cc/cdn-cgi/image/width=1920,quality=75,format=auto/explore-physics/_assets/projects/00/2_1_4_Ultrasonic-sensor.png)
 
-> **WARNING!**
-> Because the Science Kit is available in multiple revisions and variants, the product shown may differ in color from the product you received.
+> **AVISO!**
+> Como o Science Kit está disponível em várias revisões e variantes, o produto mostrado pode diferir em cor do produto que você recebeu.
 
 # Arduino Science Carrier
 
-The Science Carrier comes with a micro USB connector:
+O Science Carrier possui um conector micro USB:
 ![](https://courses.arduino.cc/cdn-cgi/image/width=1920,quality=75,format=auto/explore-physics/_assets/projects/00/usb-cable.png)
 
-The carrier has been designed to **be powered by USB-C©** with PS1-PS2 type of power source ($<100W$) or through batteries.
+O carrier foi projetado para ser **alimentado por USB-C©** com fonte de energia do tipo PS1-PS2 ($<100W$) ou por pilhas.
 
-| **Power Source**            | **Power max ratings** |
+| **Fonte de alimentação**    | **Potências máximas nominais** |
 | --------                    | -------               |
 | USB-C©                      | 5V                    |
-| 4*AA Batteries              | 6V                    |
-| Rechargeable AA batteries   | 4,8V                  |
+| 4 pilhas AA                 | 6V                    |
+| Pilhas AA recarregáveis     | 4,8V                  |
 
-The max operating temperature is 50 degrees.
+A temperatura máxima de operação é de 50 graus.
 
-> **WARNING!**
-> The Science Carrier should never be powered through the VIN pin of Arduino board as there is a risk of damaging the hardware!
+> **AVISO!**
+> O Science Carrier nunca deve ser alimentado pelo pino VIN da placa Arduino, pois há risco de danificar o hardware!
 > 
-> Replacing the batteries should de done under the supervision of an adult. Using different than AA batteries might damage the product. Handle the batteries carefully, batteries are flammable components.
+> A troca das pilhas deve ser feita sob a supervisão de um adulto. O uso de pilhas diferentes das AA pode danificar o produto. Manuseie as pilhas com cuidado: elas são componentes inflamáveis.
 
-## Tips for Educators
-To conduct the investigations, you will use the Science Carrier to measure a variety of physical variables in the lab space or in the environment around you. The data acquired by the sensors is sent to the Science Journal app on your mobile device. Every scientific experiment requires quality data that is clearly presented, and that is exactly what Science Journal provides!
+## Dicas para Educadores
+Para conduzir as investigações, você usará o Science Carrier para medir diversas grandezas físicas no espaço do laboratório ou no ambiente ao seu redor. Os dados adquiridos pelos sensores são enviados ao aplicativo Science Journal no seu dispositivo móvel. Todo experimento científico exige dados de qualidade, apresentados com clareza, e é exatamente isso que o Science Journal oferece!
 
-Each experiment comes with accompanying lessons, which includes a table for recording raw data from the experiment and suggested steps to process, analyze and evaluate the experimental data. These results can also be recorded directly into the app, simply discussed as a group with students or transferred into a spreadsheet for graphing purposes.
+Cada experimento acompanha lições que incluem uma tabela para registrar os dados brutos e sugestões de etapas para processar, analisar e avaliar os dados experimentais. Esses resultados também podem ser registrados diretamente no aplicativo, simplesmente discutidos em grupo com os alunos ou transferidos para uma planilha para a construção de gráficos.
 
-> **Note:**
-> Experimental errors are considered by calculating uncertainty values from repeated measurements. The technique provides students with a tool to quantify the contribution of random error on each set of measurements and to consider the effect of such errors on the outcome of the experiment.
+> **Nota:**
+> Os erros experimentais são considerados por meio do cálculo de valores de incerteza a partir de medições repetidas. A técnica fornece aos alunos uma ferramenta para quantificar a contribuição do erro aleatório em cada conjunto de medições e para considerar o efeito desses erros no resultado do experimento.
 >
-> The 15 lessons can be completed in any order. Consider the curriculum grid and the level of your students as you plan the experiment. If necessary, adjust the experiment to suit the needs of your students and the curriculum.
+> As 15 lições podem ser realizadas em qualquer ordem. Considere a grade curricular e o nível dos seus alunos ao planejar o experimento. Se necessário, adapte o experimento às necessidades dos alunos e ao currículo.
 > 
-> Although the experiments in the 15 lessons are aimed at different age groups across Middle and High school curricula, sections of each experiment are designed to be accessible to all students in the 13+ age range. Experiments can be conducted with a variety of approaches and can also be used to demonstrate diverse physical phenomena.
+> Embora os experimentos das 15 lições sejam voltados a diferentes faixas etárias do Ensino Fundamental II e do Ensino Médio, seções de cada experimento foram concebidas para serem acessíveis a todos os estudantes a partir de 13 anos. Os experimentos podem ser conduzidos de várias maneiras e também podem ser usados para demonstrar diversos fenômenos físicos.
 
-Most importantly, the Science Kit aims to inspire, encourage curiosity and to provide students with an advanced tool to complete both prescribed and open-ended scientific investigations.
+Mais importante ainda, o Science Kit tem como objetivo inspirar, estimular a curiosidade e oferecer aos alunos uma ferramenta avançada para realizar investigações científicas tanto prescritas quanto abertas.
