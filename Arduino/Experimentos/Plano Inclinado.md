@@ -26,21 +26,21 @@ Ao concluir o experimento, você será capaz de:
 
 ## Fundamentação
 
-Quando um objeto é colocado sobre um plano inclinado, ele fica sujeito a uma força gravitacional, ou peso, dirigida para baixo e paralela ao plano. O peso *W<sub>x</sub>* que atua sobre um objeto de massa *m* ao longo do plano, com ângulo 𝜃 em relação à direção horizontal, é dado por
+Quando um objeto é colocado sobre um plano inclinado, ele fica sujeito a uma força gravitacional, ou peso, dirigida para baixo e paralela ao plano. O peso $W_x$ que atua sobre um objeto de massa *m* ao longo do plano, com ângulo 𝜃 em relação à direção horizontal, é dado por
 
 $W_{x}\,=\,m\,g\,\sin\theta$
 
 em que *g* é a aceleração da gravidade. A força resultante *F* que atua sobre o objeto pode ser expressa como
 
-$F\,=\,W_{x}\,$
+$F=W_{x}$
 
 ou, pela segunda lei de Newton do movimento,
 
-$m\,a\,=\,m\,g\,\sin\theta$
+$ma=mg\sin\theta$
 
 o que fornece uma expressão para a aceleração *a* do objeto ao longo do plano, dada por
 
-$a\,=\,g\,\sin\theta.$
+$a=g\sin\theta.$
 
 Em termos da altura da rampa, um ângulo de inclinação maior leva a uma altura maior.
 
@@ -124,7 +124,7 @@ Massa do carrier com os espaçadores de silicone:
 
 Comprimento do plano inclinado:
 
-| **Altura da rampa**  **H** **/ cm** | **Aceleração,** a / m·s⁻²  Tentativa 1 | **Aceleração,** a / m·s⁻²  Tentativa 2 | **Aceleração,** a / m·s⁻²  Tentativa 3 | **Aceleração,** a / m·s⁻²  Tentativa 4 | **Aceleração,** a / m·s⁻²  Tentativa 5 |
+| **Altura da rampa**  $H[cm]$ | **Aceleração** $a[m·s^{-2}]$  Tentativa 1 | **Aceleração** $a[m·s^{-2}]$  Tentativa 2 | **Aceleração** $a[m·s^{-2}]$  Tentativa 3 | **Aceleração** $a[m·s^{-2}]$  Tentativa 4 | **Aceleração** $a[m·s^{-2}]$  Tentativa 5 |
 | --- | --- | --- | --- | --- | --- |
 | 0,0 |  |  |  |  |  |
 | 2,0 |  |  |  |  |  |
@@ -151,9 +151,9 @@ Para cada conjunto de tentativas, calcule a
 
 $\frac{\max\,\text{valor}\,-\,\min\,\text{valor}}{2}$
 
-**Aceleração,** *a / m·s⁻²*
+**Aceleração** $a[m·s^{-2}]$
 
-| Altura da rampa, H / m | Média | Máx. | Mín. | Incerteza |
+| Altura da rampa, $H[m]$ | Média | Máx. | Mín. | Incerteza |
 | --- | --- | --- | --- | --- |
 |  |  |  |  |  |
 |  |  |  |  |  |
@@ -167,21 +167,21 @@ $\frac{\max\,\text{valor}\,-\,\min\,\text{valor}}{2}$
 |  |  |  |  |  |
 |  |  |  |  |  |
 
-Use trigonometria do triângulo retângulo para escrever uma expressão para sen 𝜽 em termos do comprimento *L* e da altura *H*:
+Use trigonometria do triângulo retângulo para escrever uma expressão para $\sin \theta$ em termos do comprimento $L$ e da altura $H$:
 
 Como a aceleração *a* do carrier ao longo do plano, com ângulo de inclinação 𝜽, é dada por
 
-$a\,=\,g\,\sin\theta$
+$a=g\sin\theta$
 
 a aceleração *a* pode ser reescrita como
 
-$a\,=\,g\,\frac{H}{L}\,=\,\frac{g}{L}\times H.$
+$a=g\frac{H}{L}=\frac{g}{L}\times H.$
 
 Um gráfico da aceleração *a* (eixo y) em função da altura da rampa *H* (eixo x) deve ser linear, passar pela origem e ter coeficiente angular (gradiente) = *g/L*. Em outras palavras, a aceleração é proporcional à altura da rampa,
 
-$a\,\propto H,$
+$a\propto H$
 
-com constante de proporcionalidade *g/L*.
+com constante de proporcionalidade $g/L$.
 
 ![Fórmula com altura e comprimento](https://courses.arduino.cc/cdn-cgi/image/width=3840,quality=75,format=auto/explore-physics/_assets/projects/02/prj-02-formula-enlargement.svg)
 
@@ -190,21 +190,21 @@ Construa um gráfico de dispersão da aceleração em função da altura da ramp
 Inclua
 
 * Reta de melhor ajuste
-* Valor de R²
+* Valor de $R^2$
 * Equação da reta de melhor ajuste
 * Coeficiente angular (gradiente) da reta de melhor ajuste, com a unidade
 
-Use o coeficiente angular para encontrar um valor experimental para *g*, a aceleração da gravidade.
+Use o coeficiente angular para encontrar um valor experimental para $g$, a aceleração da gravidade.
 
 ## Conclusão e Avaliação
 
-O objetivo do experimento era investigar o efeito da altura da rampa sobre a aceleração devida à gravidade ao longo do plano. Inclua a relação entre a aceleração *a* e a altura *H*, a partir da equação de melhor ajuste do gráfico aceleração-altura:
+O objetivo do experimento era investigar o efeito da altura da rampa sobre a aceleração devida à gravidade ao longo do plano. Inclua a relação entre a aceleração $a$ e a altura $H$, a partir da equação de melhor ajuste do gráfico aceleração-altura:
 
-O valor esperado para *g* é 9,81 m·s⁻². Com base no valor experimental de *g*, calcule a diferença percentual entre os valores experimental e esperado usando (valor esperado – valor experimental)/valor esperado × 100%:
+O valor esperado para $g$ é $9,81 m·s^{-2}$. Com base no valor experimental de *g*, calcule a diferença percentual entre os valores experimental e esperado usando (valor esperado – valor experimental)/valor esperado × 100%:
 
 * Os dados experimentais concordam com a teoria ou com as expectativas?
 
-O gráfico da aceleração em função da altura deve passar pela origem, embora possa não passar. Identifique o tipo de erro e explique o efeito desse erro sobre o valor experimental de *g*.
+O gráfico da aceleração em função da altura deve passar pela origem, embora possa não passar. Identifique o tipo de erro e explique o efeito desse erro sobre o valor experimental de $g$.
 
 * Explique por que se sugere colocar o carrier sobre os espaçadores (standoffs) no plano inclinado.
 
