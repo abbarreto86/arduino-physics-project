@@ -28,7 +28,7 @@ Ao concluir o experimento, você será capaz de:
 
 Quando um objeto é colocado sobre um plano inclinado, ele fica sujeito a uma força gravitacional, ou peso, dirigida para baixo e paralela ao plano. O peso $W_x$ que atua sobre um objeto de massa *m* ao longo do plano, com ângulo 𝜃 em relação à direção horizontal, é dado por
 
-$W_{x}\,=\,m\,g\,\sin\theta$
+$W_{x}=mg\sin\theta$
 
 em que *g* é a aceleração da gravidade. A força resultante *F* que atua sobre o objeto pode ser expressa como
 
