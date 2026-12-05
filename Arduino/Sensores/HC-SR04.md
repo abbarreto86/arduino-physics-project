@@ -118,7 +118,9 @@ A distância depende do tempo medido e da velocidade do som por $d = vt/2$. Se a
 
 $$ u(d) = \sqrt{[u_v(d)]^2 + u_t(d)]^2} $$
 
-onde $$ u_v(d) = \left|\frac{\partial d}{\partial v}\right|u(v) \equiv \frac{tu(v)}{2}\quad\quad   \text{e} \quad\quad  u_t(d) = \left|\frac{\partial d}{\partial t}\right|u(t) \equiv \frac{vu(t)}{2} $$
+onde 
+
+$$ u_v(d) = \left|\frac{\partial d}{\partial v}\right|u(v) \equiv \frac{tu(v)}{2}\quad\quad   \text{e} \quad\quad  u_t(d) = \left|\frac{\partial d}{\partial t}\right|u(t) \equiv \frac{vu(t)}{2} $$
 
 sendo $u(v)$ e $u(t)$ a incerteza na velocidade do som e no tempo respectivamente.
 
