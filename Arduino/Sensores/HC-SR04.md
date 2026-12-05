@@ -133,7 +133,7 @@ $$ \bar{d} = \frac{1}{N}\sum_{i=1}^{N}d_i $$
 
 O desvio padrão amostral é:
 
-$$ \sigma = \sqrt{\frac{\sum_{i=1}^{N}(d_i-\bar d)^2}{N-1}}$$
+$$ \sigma = \sqrt{\left(\frac{1}{N-1}\right)\sum_{i=1}^{N}(d_i-\bar{d})^2}$$
 
 > A média ajuda a estimar a **distância** e o desvio padrão descreve a **dispersão**. Repetir medidas reduz a influência de flutuações aleatórias na média, mas não elimina erros sistemáticos.
 
