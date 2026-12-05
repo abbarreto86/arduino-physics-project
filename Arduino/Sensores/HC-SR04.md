@@ -22,7 +22,7 @@ Em uma medição típica, o microcontrolador envia um pulso ao pino **TRIG** (Tr
 
 O pino **ECHO** (Receptor) fornece um pulso elétrico cuja duração representa o tempo entre a emissão e a recepção do eco. Esse tempo corresponde ao percurso de ida e volta, não apenas à distância entre o sensor e o objeto.
 
-![Esquema do funcionamento do HC-SR04](imgs\ultrassonico.png)
+![Esquema do funcionamento do HC-SR04](imgs/ultrassonico.png)
 
 ## 3. A física do ultrassom
 ### 3.1 Ondas sonoras
