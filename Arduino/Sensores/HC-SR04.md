@@ -1,5 +1,6 @@
 # Sensor Ultrassônico HC-SR04
 ---
+
 ## 1. Introdução
 O **HC-SR04** é um sensor ultrassônico de distância. Ele estima a distância até um objeto medindo o intervalo de tempo entre a emissão de uma onda sonora de alta frequência e a recepção do eco refletido pelo objeto.
 
@@ -49,9 +50,7 @@ $$ \boxed{v(T) \approx 331,3 + 0,606T} $$
 Quando a temperatura aumenta, a velocidade do som também aumenta. Para um objeto parado à mesma distância, o tempo de ida e volta diminui. Se o programa utilizar uma velocidade fixa, a variação de temperatura pode causar erro sistemático na distância calculada.
 
 ### 3.3 Reflexão e eco
-Ao encontrar um objeto, a onda sonora pode ser parcialmente refletida,
-absorvida ou transmitida. O sensor depende da parcela refletida que
-retorna ao receptor.
+Ao encontrar um objeto, a onda sonora pode ser parcialmente refletida, absorvida ou transmitida. O sensor depende da parcela refletida que retorna ao receptor.
 
 A qualidade do eco depende de fatores como:
 
@@ -61,165 +60,91 @@ A qualidade do eco depende de fatores como:
 -   geometria de emissão e recepção;
 -   presença de outros objetos que também refletem o som.
 
-Uma superfície grande e aproximadamente perpendicular ao eixo do sensor
-tende a produzir um eco mais favorável. Uma superfície inclinada pode
-refletir a onda para longe do receptor.
+Uma superfície grande e aproximadamente perpendicular ao eixo do sensor tende a produzir um eco mais favorável. Uma superfície inclinada pode refletir a onda para longe do receptor.
 
 ## 4. Equação para determinar a distância
-
 A relação entre deslocamento, velocidade e intervalo de tempo é:
 
-\[ `\Delta `{=tex}s = c,`\Delta `{=tex}t \]
+$$ \Delta s = v_{\text{som}}\Delta t $$
 
-Como o som percorre a distância de ida e a distância de volta, o
-percurso total é (2d):
+Como o som percorre a distância de ida e a distância de volta, o percurso total é $2d$:
 
-\[ 2d = c,t \]
+$$ 2d = v_{\text{som}}\Delta t$$
 
 Logo, a distância entre o sensor e o objeto é:
 
-\[ `\boxed{d = \frac{c\,t}{2}}`{=tex} \]
+$$ \boxed{d = \frac{v_{\text{som}}\Delta t}{2}}$$
 
-O fator 2 é indispensável porque o tempo medido corresponde ao trajeto
-completo de ida e volta.
+O fator 2 é indispensável porque o tempo medido corresponde ao trajeto completo de ida e volta.
 
 ### Exemplo
+Considere temperatura de 20°C, velocidade do som $v_{\text{som}}\approx343,4\text{m/s}$ e tempo de eco $\Delta t = 2,00\text{ms}$. Logo,
 
-Considere temperatura de 20 °C, velocidade do som
-(c`\approx343{,}`{=tex}4 `\text{m/s}`{=tex}) e tempo de eco
-(t=2{,}00 `\text{ms}`{=tex}).
-
-\[ t=2{,}00`\times10`{=tex}\^{-3} `\text{s}`{=tex} \]
-
-\[ d=`\frac{343{,}4(2{,}00\times10^{-3})}{2}`{=tex}
-`\approx0{,}`{=tex}343 `\text{m}`{=tex} \]
+$$ d = \frac{(343,4\text{m/s})(2,00\times10^{-3} s)}{2} \approx 0,343\text{m}$$
 
 Assim, o objeto está a aproximadamente **34,3 cm** do sensor.
 
-### 4.1 Cálculo com tempo em microssegundos
-
-Se (t) estiver em microssegundos e a distância for desejada em
-centímetros:
-
-\[ d\_{`\text{cm}`{=tex}}=`\frac{c\,t_{\mu s}}{20\,000}`{=tex} \]
-
-Para (c`\approx343`{=tex} `\text{m/s}`{=tex}):
-
-\[ d\_{`\text{cm}`{=tex}}`\approx`{=tex}`\frac{t_{\mu s}}{58{,}3}`{=tex}
-\]
-
-Uma aproximação comum em exemplos de programação é:
-
-\[ `\boxed{d_{\text{cm}}\approx\frac{t_{\mu s}}{58}}`{=tex} \]
-
-Essa expressão supõe velocidade do som próxima de 343 m/s e não corrige
-a temperatura.
-
 ## 5. O papel dos pinos do módulo
+| Pino | Função      | Interpretação |
+| ---  | ---         | ---           |
+| VCC  | Alimentação | Alimenta o circuito, normalmente com 5V |
+| TRIG | Disparo     | Recebe o pulso que inicia uma medição |
+| ECHO | Resposta    | Pulso cuja duração representa o tempo de voo |
+| GND  | Referência elétrica | Referência comum do circuito | 
 
-  Pino   Função                Interpretação
-  ------ --------------------- ----------------------------------------------
-  VCC    Alimentação           Alimenta o circuito, normalmente com 5 V
-  TRIG   Disparo               Recebe o pulso que inicia uma medição
-  ECHO   Resposta              Pulso cuja duração representa o tempo de voo
-  GND    Referência elétrica   Referência comum do circuito
+O nível alto do ECHO **não é a onda sonora**: é um sinal elétrico digital que codifica temporalmente a medida.
 
-O nível alto do ECHO **não é a onda sonora**: é um sinal elétrico
-digital que codifica temporalmente a medida.
-
-> **Atenção elétrica:** muitos módulos HC-SR04 alimentados com 5 V
-> também fornecem aproximadamente 5 V no pino ECHO. Os GPIOs do ESP32
-> são, em geral, compatíveis com sinais de 3,3 V, não devendo receber
-> diretamente 5 V. Utilize divisor de tensão ou conversor de nível
-> lógico apropriado e confira as especificações da placa.
+> **Atenção elétrica:** muitos módulos HC-SR04 alimentados com 5V também fornecem aproximadamente 5 V no pino ECHO. Os GPIOs do ESP32 são, em geral, compatíveis com sinais de 3,3 V, não devendo receber diretamente 5V. Utilize divisor de tensão ou conversor de nível lógico apropriado e confira as especificações da placa.
 
 ## 6. Limites e fontes de erro
-
 O HC-SR04 é útil em demonstrações e medidas em condições controladas,
-mas não é um instrumento de precisão universal.
+mas não é um instrumento de precisão universal.  
+|Fonte de erro | Efeito possível | Como investigar ou reduzir |
+| ---  | ---         | ---           |
+|Temperatura do ar|Altera a velocidade do som | Medir a temperatura corrigir $v(T)$ |
+|Resolução temporal|Limita a variação mínima detectável|Repetir medidas e avaliar o temporizador|
+|Atrasos eletrônicos | Introduzem deslocamento sistemático | Calibrar com distâncias conhecidas|
+|Inclinação da superfície|Pode desviar o eco|Manter o alvo aproximadamente perpendicular|
+|Alvo pequeno ou irregular | Eco fraco ou instável | Usar alvo plano e de dimensões adequadas|
+|Objetos próximos|Podem gerar ecos concorrentes | Organizar o ambiente|
+|Movimento do alvo | Altera a distância durante a medida | Fixar o alvo ou estudar o movimento|
+|Limites de alcance | Podem causar leituras inválidas | Respeitar a faixa de operação|
 
-  -----------------------------------------------------------------------
-  Fonte de erro           Efeito possível         Como investigar ou
-                                                  reduzir
-  ----------------------- ----------------------- -----------------------
-  Temperatura do ar       Altera a velocidade do  Medir a temperatura e
-                          som                     corrigir (c(T))
-
-  Resolução temporal      Limita a variação       Repetir medidas e
-                          mínima detectável       avaliar o temporizador
-
-  Atrasos eletrônicos     Introduzem deslocamento Calibrar com distâncias
-                          sistemático             conhecidas
-
-  Inclinação da           Pode desviar o eco      Manter o alvo
-  superfície                                      aproximadamente
-                                                  perpendicular
-
-  Alvo pequeno ou         Eco fraco ou instável   Usar alvo plano e de
-  irregular                                       dimensões adequadas
-
-  Objetos próximos        Podem gerar ecos        Organizar o ambiente
-                          concorrentes            
-
-  Movimento do alvo       Altera a distância      Fixar o alvo ou estudar
-                          durante a medida        o movimento
-
-  Limites de alcance      Podem causar leituras   Respeitar a faixa de
-                          inválidas               operação
-  -----------------------------------------------------------------------
-
-A faixa frequentemente anunciada é de aproximadamente **2 cm a 400 cm**.
-Esses valores são nominais; o desempenho real depende do alvo, do
-ambiente, da alimentação e da versão do módulo.
+A faixa frequentemente anunciada é de aproximadamente **2 cm a 400 cm**. Esses valores são nominais; o desempenho real depende do alvo, do ambiente, da alimentação e da versão do módulo.
 
 ## 7. Incerteza experimental
 
-A distância depende do tempo medido e da velocidade do som:
+A distância depende do tempo medido e da velocidade do som por $d = vt/2$. Se as incertezas de $v$ e $t$ forem independentes, uma estimativa da incerteza combinada, $u(d)$, é dada por
 
-\[ d=`\frac{ct}{2}`{=tex} \]
+$$ u(d) = \sqrt{[u_v(d)]^2 + u_t(d)]^2} $$
 
-Se as incertezas de (c) e (t) forem independentes, uma estimativa da
-incerteza combinada é:
+onde $$u_v(d) = \left|\frac{\partial d}{\partial v}\right|u(v) \equiv \frac{tu(v)}{2}\quad\quad   \text{e} \quad\quad  u_t(d) = \left|\frac{\partial d}{\partial t}\right|u(t) \equiv \frac{vu(t)}{2}$$
+sendo $u(v)$ e $u(t)$ a incerteza na velocidade do som e no tempo respectivamente.
 
-\[ u(d)=`\frac{1}{2}`{=tex}`\sqrt{(t\,u(c))^2+(c\,u(t))^2}`{=tex} \]
-
-Se a incerteza de (c) for desprezível em comparação com a incerteza
-temporal:
-
-\[ u(d)`\approx`{=tex}`\frac{c}{2}`{=tex}u(t) \]
-
-Para (c`\approx343`{=tex} `\text{m/s}`{=tex}) e incerteza temporal de
-(10 `\mu `{=tex}s):
-
-\[ u(d)`\approx`{=tex}`\frac{343}{2}`{=tex}(10`\times10`{=tex}\^{-6})
-`\approx1{,}`{=tex}7 `\text{mm}`{=tex} \]
-
-Esse valor considera somente a contribuição temporal. Calibração,
-geometria e reflexão também podem contribuir para a incerteza total.
 
 ### 7.1 Repetição de medidas
 
-Para uma distância fixa, realize (N) leituras (d_i). A média é:
+Para uma distância fixa, realize $N$ leituras $d_i$. A média é dada por
 
-\[ `\bar `{=tex}d=`\frac{1}{N}`{=tex}`\sum`{=tex}\_{i=1}\^{N}d_i \]
+$$ \bar{d} = \frac{1}{N}\sum_{i=1}^{N}d_i $$
 
 O desvio padrão amostral é:
 
-\[ s=`\sqrt{\frac{\sum_{i=1}^{N}(d_i-\bar d)^2}{N-1}}`{=tex} \]
+$$ \sigma = \sqrt{\frac{\sum_{i=1}^{N}(d_i-\bar d)^2}{N-1}}$$
 
-A média ajuda a estimar a distância e o desvio padrão descreve a
-dispersão. Repetir medidas reduz a influência de flutuações aleatórias
-na média, mas não elimina erros sistemáticos.
+> A média ajuda a estimar a **distância** e o desvio padrão descreve a **dispersão**. Repetir medidas reduz a influência de flutuações aleatórias na média, mas não elimina erros sistemáticos.
 
 ## 8. Propostas de experimentos de Física
 
-### Experimento 1 --- Calibração do sensor
+### Experimento 1: Calibração do sensor
+**Objetivo:** verificar a relação entre distância real e distância indicada.
 
-**Objetivo:** verificar a relação entre distância real e distância
-indicada.
-
-**Materiais:** HC-SR04, Arduino ou ESP32, régua ou trena, alvo plano e
-cabos.
+**Materiais:** 
+- HC-SR04;
+- Arduino;
+- régua ou trena;
+- alvo plano;
+- cabos.
 
 **Procedimento:**
 
@@ -230,106 +155,81 @@ cabos.
 5.  Calcule a média e o desvio padrão de cada conjunto.
 6.  Compare a medida do sensor com a distância de referência.
 
-**Análise:** construa um gráfico da distância indicada em função da
-distância de referência. Uma reta próxima de (y=x) indica concordância.
-Um deslocamento aproximadamente constante pode indicar erro de zero; uma
-inclinação diferente de 1 pode indicar erro de escala.
+**Análise:** construa um gráfico da distância indicada em função da distância de referência. Uma reta próxima de $y=x$ indica concordância. Um deslocamento aproximadamente constante pode indicar **erro de zero**[^2]; uma inclinação diferente de 1 pode indicar **erro de escala**[^3].
+[^2]: O erro de zero (ou erro de offset) é um erro sistemático que ocorre quando um instrumento apresenta uma leitura diferente de zero mesmo quando a grandeza que deveria medir é zero.
+[^3]: O erro de escala ocorre quando as medidas apresentam um desvio que aumenta ou diminui proporcionalmente ao valor medido. Diferentemente do erro de zero, que provoca um deslocamento aproximadamente constante, o erro de escala altera a relação entre o valor real e o valor indicado pelo instrumento.
 
-### Experimento 2 --- Influência da temperatura
+> **Aplicação didática:** no experimento com HC-SR04, os estudantes podem investigar se as discrepâncias nas medidas decorrem de erro de zero, erro de escala ou de ambos. Isso  ermite introduzir calibração instrumental e ajuste linear experimental.
 
+### Experimento 2: Influência da temperatura
 **Objetivo:** investigar como a temperatura afeta a distância calculada.
 
-**Materiais adicionais:** termômetro ou sensor de temperatura, por
-exemplo, DHT11.
+**Materiais adicionais:** 
+- termômetro ou sensor de temperatura, por exemplo, DHT11.
 
 **Procedimento:**
 
 1.  Mantenha o alvo em uma distância fixa.
 2.  Registre temperatura e tempo de eco.
-3.  Repita em condições de temperatura diferentes, sem alterar a
-    geometria.
-4.  Compare o cálculo com velocidade fixa e com a correção (c(T)).
+3.  Repita em condições de temperatura diferentes, sem alterar a     geometria.
+4.  Compare o cálculo com velocidade fixa e com a correção $v(T)$.
 
-**Análise:** verifique se a correção melhora a concordância com a
-distância de referência. O DHT11 pode servir para uma demonstração, mas
-sua exatidão e resolução devem ser consideradas.
+**Análise:** verifique se a correção melhora a concordância com a distância de referência. O DHT11 pode servir para uma demonstração, mas sua exatidão e resolução devem ser consideradas.
 
-### Experimento 3 --- Reflexão ultrassônica
-
-**Objetivo:** investigar como orientação e material do alvo influenciam
-o eco.
+### Experimento 3: Reflexão ultrassônica
+**Objetivo:** investigar como orientação e material do alvo influenciam o eco.
 
 **Procedimento:**
 
 1.  Fixe o sensor e mantenha aproximadamente constante a distância.
 2.  Teste placas planas em diferentes ângulos.
 3.  Compare materiais e superfícies.
-4.  Registre a frequência de leituras válidas e a dispersão das
-    distâncias.
+4.  Registre a frequência de leituras válidas e a dispersão das distâncias.
 
-**Análise:** relacione a qualidade do eco à orientação e às propriedades
-de reflexão e absorção do material.
+**Análise:** relacione a qualidade do eco à orientação e às propriedades de reflexão e absorção do material.
 
-### Experimento 4 --- Movimento de um objeto
-
+### Experimento 4: Movimento de um objeto
 **Objetivo:** obter a posição de um objeto em função do tempo.
 
 **Procedimento:**
 
 1.  Posicione um objeto diante do sensor.
-2.  Faça-o aproximar-se ou afastar-se em trajetória aproximadamente
-    retilínea.
+2.  Faça-o aproximar-se ou afastar-se em trajetória aproximadamente retilínea.
 3.  Registre distância e tempo em intervalos regulares.
 4.  Construa o gráfico posição versus tempo.
 
-**Análise:** estime a velocidade pela inclinação do gráfico em um trecho
-aproximadamente uniforme. Se a inclinação variar, investigue aceleração
-e limitações da taxa de amostragem.
+**Análise:** estime a velocidade pela inclinação do gráfico em um trecho aproximadamente uniforme. Se a inclinação variar, investigue aceleração e limitações da taxa de amostragem.
 
 ## 9. Recomendações para boas medidas
-
 -   Mantenha o sensor firme durante a aquisição.
 -   Evite objetos desnecessários entre o sensor e o alvo.
 -   Comece usando um alvo grande e perpendicular ao eixo do sensor.
--   Aguarde intervalo adequado entre medições para evitar ecos
-    sucessivos.
--   Sinalize leituras inválidas; não as interprete automaticamente como
-    distância zero.
+-   Aguarde intervalo adequado entre medições para evitar ecos     sucessivos.
+-   Sinalize leituras inválidas; não as interprete automaticamente como distância zero.
 -   Registre a temperatura ambiente.
 -   Compare os resultados com uma régua ou trena.
 -   Faça séries de medidas, não apenas uma leitura.
--   Verifique a tensão do ECHO antes de conectar ao microcontrolador.
+-   Verifique a tensão do **ECHO** antes de conectar ao microcontrolador.
 
 ## 10. Síntese
-
-O HC-SR04 mede distâncias pelo **tempo de voo de uma onda
-ultrassônica**. O módulo emite um sinal sonoro, recebe o eco refletido e
-fornece um pulso elétrico cuja duração está relacionada ao tempo de
-propagação.
+O HC-SR04 mede distâncias pelo **tempo de voo de uma onda ultrassônica**. O módulo emite um sinal sonoro, recebe o eco refletido e fornece um pulso elétrico cuja duração está relacionada ao tempo de propagação.
 
 A equação central é:
 
-\[ `\boxed{d=\frac{c\,t}{2}}`{=tex} \]
+$$\boxed{d=\frac{v_{\text{som}}\Delta t}{2}}$$
 
 A compreensão física do instrumento exige considerar que:
 
 1.  o som é uma onda mecânica e necessita de um meio material;
-2.  sua velocidade depende das condições do meio, especialmente da
-    temperatura;
+2.  sua velocidade depende das condições do meio, especialmente da     temperatura;
 3.  a onda percorre o caminho de ida e volta;
 4.  a reflexão depende da geometria e das propriedades da superfície;
-5.  toda medição possui limitações, incertezas e possíveis erros
-    sistemáticos.
+5.  toda medição possui limitações, incertezas e possíveis erros sistemáticos.
 
-O HC-SR04 pode ser utilizado como instrumento didático para estudar
-ondas, velocidade de propagação, cinemática, calibração e análise de
-dados experimentais.
+O HC-SR04 pode ser utilizado como instrumento didático para estudar ondas, velocidade de propagação, cinemática, calibração e análise de dados experimentais.
 
 ## Referências para aprofundamento
-
--   [HC-SR04 --- informações técnicas e
-    datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
--   [Documentação oficial Arduino](https://docs.arduino.cc/)
--   Halliday, Resnick e Walker. *Fundamentos de Física --- Volume 2:
-    Gravitação, Ondas e Termodinâmica*.
--   Tipler e Mosca. *Física para Cientistas e Engenheiros --- Volume 1*.
+-   [HC-SR04: informações técnicas e datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf);
+-   [Documentação oficial Arduino](https://docs.arduino.cc/);
+-   Halliday, Resnick e Walker. *Fundamentos de Física: Gravitação, Ondas e Termodinâmica*. Vol. 2;
+-   Tipler e Mosca. *Física para Cientistas e Engenheiros* Vol. 1.
