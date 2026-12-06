@@ -162,7 +162,7 @@ $$ \sigma = \sqrt{\left(\frac{1}{N-1}\right)\sum_{i=1}^{N}(d_i-\bar{d})^2}$$
 [^2]: O erro de zero (ou erro de offset) é um erro sistemático que ocorre quando um instrumento apresenta uma leitura diferente de zero mesmo quando a grandeza que deveria medir é zero.
 [^3]: O erro de escala ocorre quando as medidas apresentam um desvio que aumenta ou diminui proporcionalmente ao valor medido. Diferentemente do erro de zero, que provoca um deslocamento aproximadamente constante, o erro de escala altera a relação entre o valor real e o valor indicado pelo instrumento.
 
-> **Aplicação didática:** no experimento com HC-SR04, os estudantes podem investigar se as discrepâncias nas medidas decorrem de erro de zero, erro de escala ou de ambos. Isso  ermite introduzir calibração instrumental e ajuste linear experimental.
+> **Aplicação didática:** no experimento com HC-SR04, os estudantes podem investigar se as discrepâncias nas medidas decorrem de erro de zero, erro de escala ou de ambos. Isso permite introduzir calibração instrumental e ajuste linear experimental.
 
 ### Experimento 2: Influência da temperatura
 **Objetivo:** investigar como a temperatura afeta a distância calculada.
